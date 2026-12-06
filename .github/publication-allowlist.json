@@ -1,8 +1,27 @@
 {
-  "schema": 1,
-  "package_files": {
-    "apm.yml": "06b161a73a0665ef1bda8f8aeb8029bda1b0b45ee4801070b3df45fff492ebff",
-    ".apm/skills/hello-world/SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4",
-    ".apm/skills/hello-world/agents/openai.yaml": "5fe41dd8d3d5769c81c324ebbc609c897954624ae4040598b703780ee5a9059a"
+  "schema": 2,
+  "archives": {
+    "dist/business-skills-community-0.1.0.zip": {
+      "sha256": "3ca0c7bbc2dedf51d807ffb142e43b7044f8a2c73adc2bf677d17b8234695cc4",
+      "members": {
+        "apm.lock.yaml": "dc99d59aef3f34bf7517cd628367dc023c3be16d2697d7ee67b8c16319d7e84e",
+        "plugin.json": "01a42abe603c7e4fe347e6b326c631d392566b900cafb971d688d615d4de54e1",
+        "skills/hello-world/SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4",
+        "skills/hello-world/agents/openai.yaml": "5fe41dd8d3d5769c81c324ebbc609c897954624ae4040598b703780ee5a9059a"
+      }
+    },
+    "dist/hello-world-m365-copilot-0.1.0.zip": {
+      "sha256": "ad79f0d8dd27961b304824f8f1698b20729ad5f91dff152f403732bd92cf8dfd",
+      "members": {
+        "SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4"
+      }
+    },
+    "dist/skill.zip": {
+      "sha256": "5292e293036567bcecb21b3ee29f91bc9de687a99368a10d9cd6e0dabf6c2b32",
+      "members": {
+        "hello-world/SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4",
+        "hello-world/agents/openai.yaml": "5fe41dd8d3d5769c81c324ebbc609c897954624ae4040598b703780ee5a9059a"
+      }
+    }
   }
 }

@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 scripts/validate_community.py
           python3 -m unittest discover -s tests -v
+          (cd dist && sha256sum --check --strict SHA256SUMS)
 
   apm-installation:
     name: APM installation
@@ -55,24 +56,8 @@ jobs:
           tar -xzf "$archive"
           apm_bin="$tmp/apm-linux-x86_64/apm"
           "$apm_bin" --version
-          echo "$tmp/apm-linux-x86_64" >> "$GITHUB_PATH"
-      - name: Install candidate into an isolated consumer
-        shell: bash
-        run: |
-          set -euo pipefail
-          consumer="$(mktemp -d)"
-          cd "$consumer"
-          git init -q
-          apm install "$GITHUB_WORKSPACE" --target copilot
-          test -f apm.lock.yaml
-          test -f .github/skills/hello-world/SKILL.md || test -f .agents/skills/hello-world/SKILL.md
-          if test -f .github/skills/hello-world/SKILL.md; then
-            installed=.github/skills/hello-world/SKILL.md
-          else
-            installed=.agents/skills/hello-world/SKILL.md
-          fi
-          grep -Fqx 'Hello, World! [APM-COMMUNITY-HELLO-001]' "$installed"
-      - name: Verify published Git commit from a clean consumer
+          echo "APM_BIN=$apm_bin" >> "$GITHUB_ENV"
+      - name: Verify published archives from an anonymous clean download
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           PUBLIC_SHA: ${{ github.sha }}
@@ -80,14 +65,43 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$PUBLIC_SHA" =~ ^[0-9a-f]{40}$ ]]
-          consumer="$(mktemp -d)"
-          cd "$consumer"
-          git init -q
-          apm install "robbrechtvanamerongen/business-skills-community#$PUBLIC_SHA" --target copilot
-          test -f apm.lock.yaml
-          if test -f .github/skills/hello-world/SKILL.md; then
-            installed=.github/skills/hello-world/SKILL.md
-          else
-            installed=.agents/skills/hello-world/SKILL.md
-          fi
-          grep -Fqx 'Hello, World! [APM-COMMUNITY-HELLO-001]' "$installed"
+          download="$(mktemp -d)"
+          mkdir "$download/home" "$download/dist"
+          url="https://raw.githubusercontent.com/robbrechtvanamerongen/business-skills-community/$PUBLIC_SHA/dist"
+          for file in SHA256SUMS business-skills-community-0.1.0.zip hello-world-m365-copilot-0.1.0.zip skill.zip; do
+            env -i PATH="$PATH" HOME="$download/home" curl -q --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$download/dist/$file" "$url/$file"
+            cmp "$GITHUB_WORKSPACE/dist/$file" "$download/dist/$file"
+          done
+          (cd "$download/dist" && sha256sum --check --strict SHA256SUMS)
+          echo "DOWNLOAD_DIST=$download/dist" >> "$GITHUB_ENV"
+      - name: Install verified bundle into isolated consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="${DOWNLOAD_DIST:-$GITHUB_WORKSPACE/dist}/business-skills-community-0.1.0.zip"
+          expected="$(mktemp)"
+          python3 -c 'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("skills/hello-world/SKILL.md"))' "$bundle" > "$expected"
+          for target in claude copilot codex; do
+            sandbox="$(mktemp -d)"
+            mkdir "$sandbox/home" "$sandbox/project"
+            (
+              cd "$sandbox/project"
+              env -i PATH="$PATH" HOME="$sandbox/home" GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 git init -q
+              env -i PATH="$PATH" HOME="$sandbox/home" USERPROFILE="$sandbox/home" APM_HOME="$sandbox/home/.apm" XDG_CONFIG_HOME="$sandbox/home/.config" XDG_CACHE_HOME="$sandbox/home/.cache" CI=true GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 "$APM_BIN" install "$bundle" --target "$target"
+              test -f apm.lock.yaml
+              case "$target" in
+                claude) native=.claude ;;
+                copilot) native=.github ;;
+                codex) native=.codex ;;
+              esac
+              found=0
+              for path in ".agents/skills/hello-world/SKILL.md" "$native/skills/hello-world/SKILL.md"; do
+                if test -f "$path"; then
+                  cmp "$expected" "$path"
+                  found=1
+                fi
+              done
+              test "$found" -eq 1
+              echo "PASS APM bundle install: $target"
+            )
+          done
