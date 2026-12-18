@@ -4,7 +4,11 @@ Public distribution endpoint for the Hello World smoke-test skill. Editable deve
 
 ## Hello World 0.1.0 (candidate)
 
-These archives contain identical skill instructions and no external dependencies. A version in a filename does not establish a formal release or license. Verify the review status before adopting them.
+These archives contain identical skill instructions, the same license text and no external dependencies. A version in a filename does not establish a formal release. Verify that the exact version has been expressly authorized in its release notice before adoption.
+
+## License and scope
+
+Read the [Free Community License 1.0](LICENSE.md) before downloading or installing. The proposed scope for an authorized Hello World v0.1.0 release is the original Hello World skill, its package metadata and distribution manifests in the three listed archives, and the installation instructions on this page. The same license text accompanies each ZIP. This is free for personal and internal business use, including ordinary paid work and internal adaptations, subject to the license terms; standalone resale, external redistribution and hosted access to the skill as a product require separate permission. It is not open source. The private development repository, premium products, validation/CI infrastructure and third-party material are not included in this license grant. Contact for separate permissions: [Robbrecht van Amerongen](https://amerongen.me/). The authorized release notice will identify the exact licensed version. This candidate notice does not by itself constitute such authorization.
 
 | Package | Intended client |
 | --- | --- |

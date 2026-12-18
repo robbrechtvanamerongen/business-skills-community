@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Install pinned APM release and verify publisher checksum
+      - name: Install pinned APM release and verify pinned and publisher checksums
         shell: bash
         run: |
           set -euo pipefail
@@ -48,11 +48,9 @@ jobs:
           cd "$tmp"
           archive=apm-linux-x86_64.tar.gz
           url=https://github.com/microsoft/apm/releases/download/v0.35.1
-          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$archive" "$url/$archive"
-          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$archive.sha256" "$url/$archive.sha256"
-          expected="$(awk 'NR == 1 {print $1} END {if (NR != 1) exit 1}' "$archive.sha256")"
-          [[ "$expected" =~ ^[0-9a-fA-F]{64}$ ]]
-          printf '%s  %s\n' "$expected" "$archive" | sha256sum --check --strict -
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 -o "$archive" "$url/$archive"
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 -o "$archive.sha256" "$url/$archive.sha256"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_apm_release.py" "$archive" "$archive.sha256"
           tar -xzf "$archive"
           apm_bin="$tmp/apm-linux-x86_64/apm"
           "$apm_bin" --version
@@ -72,6 +70,8 @@ jobs:
             env -i PATH="$PATH" HOME="$download/home" curl -q --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$download/dist/$file" "$url/$file"
             cmp "$GITHUB_WORKSPACE/dist/$file" "$download/dist/$file"
           done
+          env -i PATH="$PATH" HOME="$download/home" curl -q --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$download/LICENSE.md" "https://raw.githubusercontent.com/robbrechtvanamerongen/business-skills-community/$PUBLIC_SHA/LICENSE.md"
+          cmp "$GITHUB_WORKSPACE/LICENSE.md" "$download/LICENSE.md"
           (cd "$download/dist" && sha256sum --check --strict SHA256SUMS)
           echo "DOWNLOAD_DIST=$download/dist" >> "$GITHUB_ENV"
       - name: Install verified bundle into isolated consumers
@@ -80,7 +80,10 @@ jobs:
           set -euo pipefail
           bundle="${DOWNLOAD_DIST:-$GITHUB_WORKSPACE/dist}/business-skills-community-0.1.0.zip"
           expected="$(mktemp)"
+          expected_license="$(mktemp)"
           python3 -c 'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("skills/hello-world/SKILL.md"))' "$bundle" > "$expected"
+          python3 -c 'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("skills/hello-world/LICENSE.md"))' "$bundle" > "$expected_license"
+          cmp "$GITHUB_WORKSPACE/LICENSE.md" "$expected_license"
           for target in claude copilot codex; do
             sandbox="$(mktemp -d)"
             mkdir "$sandbox/home" "$sandbox/project"
@@ -98,6 +101,7 @@ jobs:
               for path in ".agents/skills/hello-world/SKILL.md" "$native/skills/hello-world/SKILL.md"; do
                 if test -f "$path"; then
                   cmp "$expected" "$path"
+                  cmp "$expected_license" "$(dirname "$path")/LICENSE.md"
                   found=1
                 fi
               done
