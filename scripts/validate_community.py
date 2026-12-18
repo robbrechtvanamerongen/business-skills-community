@@ -11,20 +11,26 @@ from pathlib import Path
 
 POLICY = '.github/publication-allowlist.json'
 RECEIPT = 'dist/SHA256SUMS'
+LICENSE = 'LICENSE.md'
 INFRA = frozenset({
-    'README.md', 'SECURITY.md', '.github/CODEOWNERS', POLICY,
+    'README.md', 'SECURITY.md', LICENSE, '.github/CODEOWNERS', POLICY,
     '.github/workflows/community-validation.yml', 'docs/publication-process.md',
-    'scripts/validate_community.py', 'tests/test_validate_community.py',
+    'scripts/validate_community.py', 'scripts/verify_apm_release.py', 'tests/test_validate_community.py',
 })
 APM = 'dist/business-skills-community-0.1.0.zip'
 M365 = 'dist/hello-world-m365-copilot-0.1.0.zip'
 NATIVE = 'dist/skill.zip'
 SKILL = 'skills/hello-world/SKILL.md'
 UI = 'skills/hello-world/agents/openai.yaml'
+LICENSE_MEMBERS = {
+    APM: 'skills/hello-world/LICENSE.md',
+    M365: 'LICENSE.md',
+    NATIVE: 'hello-world/LICENSE.md',
+}
 LAYOUTS = {
-    APM: {'apm.lock.yaml', 'plugin.json', SKILL, UI},
-    M365: {'SKILL.md'},
-    NATIVE: {'hello-world/SKILL.md', 'hello-world/agents/openai.yaml'},
+    APM: {'apm.lock.yaml', 'plugin.json', SKILL, UI, LICENSE_MEMBERS[APM]},
+    M365: {'SKILL.md', LICENSE_MEMBERS[M365]},
+    NATIVE: {'hello-world/SKILL.md', 'hello-world/agents/openai.yaml', LICENSE_MEMBERS[NATIVE]},
 }
 MAX_FILE = 256 * 1024
 MAX_MEMBER = 64 * 1024
@@ -65,8 +71,11 @@ def scan_text(raw, errors):
 
 def approved_policy(raw):
     policy = json.loads(raw, object_pairs_hook=unique_pairs)
-    if not isinstance(policy, dict) or set(policy) != {'schema', 'archives'} or type(policy['schema']) is not int or policy['schema'] != 2:
+    if not isinstance(policy, dict) or set(policy) != {'schema', 'archives', 'license_sha256'} or type(policy['schema']) is not int or policy['schema'] != 3:
         raise ValueError('invalid policy schema')
+    license_sha256 = policy['license_sha256']
+    if not isinstance(license_sha256, str) or not re.fullmatch(r'[0-9a-f]{64}', license_sha256):
+        raise ValueError('invalid license digest')
     archives = policy['archives']
     if not isinstance(archives, dict) or set(archives) != set(LAYOUTS):
         raise ValueError('invalid archive inventory')
@@ -76,7 +85,7 @@ def approved_policy(raw):
         if any(not isinstance(d, str) or not re.fullmatch(r'[0-9a-f]{64}', d)
                for d in [spec['sha256'], *spec['members'].values()]):
             raise ValueError('invalid digest')
-    return archives
+    return archives, license_sha256
 
 
 def canonical_zip(files):
@@ -145,11 +154,15 @@ def validate(entries):
         mode, raw = entries[POLICY]
         if mode != '100644' or len(raw) > MAX_FILE:
             raise ValueError('invalid policy file')
-        approved = approved_policy(raw)
+        approved, license_sha256 = approved_policy(raw)
     except (KeyError, ValueError, TypeError, UnicodeError):
         return ['Invalid or missing publication allowlist.']
     if set(entries) != INFRA | set(LAYOUTS) | {RECEIPT}:
         errors.append('Tracked file inventory differs from the explicit allowlist.')
+    root_license = entries.get(LICENSE, ('', b''))[1]
+    if (not root_license.startswith(b'# Free Community License 1.0\n')
+            or digest(root_license) != license_sha256):
+        errors.append('Missing or mismatched approved root license.')
     archives = {}
     for path, (mode, raw) in entries.items():
         if mode != '100644' or len(raw) > MAX_FILE:
@@ -162,6 +175,9 @@ def validate(entries):
     expected_receipt = ''.join(f"{spec['sha256']}  {Path(path).name}\n" for path, spec in sorted(approved.items())).encode('ascii')
     if entries.get(RECEIPT, ('', b''))[1] != expected_receipt:
         errors.append('SHA256SUMS differs from the approved archive digests.')
+    for path, member in LICENSE_MEMBERS.items():
+        if archives.get(path, {}).get(member) != root_license:
+            errors.append('Platform package license differs from approved root license.')
     apm = archives.get(APM, {})
     if apm:
         validate_apm(apm, errors)
