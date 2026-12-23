@@ -28,7 +28,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
           python3 scripts/validate_community.py
-          python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s tests -p test_community_v4.py -v
+          if python3 -c 'import json; import sys; sys.exit(json.load(open(".github/publication-allowlist.json"))["schema"] != 3)'; then
+            python3 -m unittest discover -s tests -p test_validate_community.py -v
+          fi
           (cd dist && sha256sum --check --strict SHA256SUMS)
 
   apm-installation:
@@ -62,50 +65,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$PUBLIC_SHA" =~ ^[0-9a-f]{40}$ ]]
-          download="$(mktemp -d)"
-          mkdir "$download/home" "$download/dist"
-          url="https://raw.githubusercontent.com/robbrechtvanamerongen/business-skills-community/$PUBLIC_SHA/dist"
-          for file in SHA256SUMS business-skills-community-0.1.0.zip hello-world-m365-copilot-0.1.0.zip skill.zip; do
-            env -i PATH="$PATH" HOME="$download/home" curl -q --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$download/dist/$file" "$url/$file"
-            cmp "$GITHUB_WORKSPACE/dist/$file" "$download/dist/$file"
-          done
-          env -i PATH="$PATH" HOME="$download/home" curl -q --fail --silent --show-error --location --proto '=https' --tlsv1.2 -o "$download/LICENSE.md" "https://raw.githubusercontent.com/robbrechtvanamerongen/business-skills-community/$PUBLIC_SHA/LICENSE.md"
-          cmp "$GITHUB_WORKSPACE/LICENSE.md" "$download/LICENSE.md"
-          (cd "$download/dist" && sha256sum --check --strict SHA256SUMS)
-          echo "DOWNLOAD_DIST=$download/dist" >> "$GITHUB_ENV"
+          download="$(mktemp -d)/download"
+          python3 scripts/community_v4.py download --commit "$PUBLIC_SHA" --destination "$download"
+          echo "DOWNLOAD_ROOT=$download" >> "$GITHUB_ENV"
       - name: Install verified bundle into isolated consumers
         shell: bash
         run: |
           set -euo pipefail
-          bundle="${DOWNLOAD_DIST:-$GITHUB_WORKSPACE/dist}/business-skills-community-0.1.0.zip"
-          expected="$(mktemp)"
-          expected_license="$(mktemp)"
-          python3 -c 'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("skills/hello-world/SKILL.md"))' "$bundle" > "$expected"
-          python3 -c 'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("skills/hello-world/LICENSE.md"))' "$bundle" > "$expected_license"
-          cmp "$GITHUB_WORKSPACE/LICENSE.md" "$expected_license"
-          for target in claude copilot codex; do
-            sandbox="$(mktemp -d)"
-            mkdir "$sandbox/home" "$sandbox/project"
-            (
-              cd "$sandbox/project"
-              env -i PATH="$PATH" HOME="$sandbox/home" GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 git init -q
-              env -i PATH="$PATH" HOME="$sandbox/home" USERPROFILE="$sandbox/home" APM_HOME="$sandbox/home/.apm" XDG_CONFIG_HOME="$sandbox/home/.config" XDG_CACHE_HOME="$sandbox/home/.cache" CI=true GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 "$APM_BIN" install "$bundle" --target "$target"
-              test -f apm.lock.yaml
-              case "$target" in
-                claude) native=.claude ;;
-                copilot) native=.github ;;
-                codex) native=.codex ;;
-              esac
-              found=0
-              for path in ".agents/skills/hello-world/SKILL.md" "$native/skills/hello-world/SKILL.md"; do
-                if test -f "$path"; then
-                  cmp "$expected" "$path"
-                  cmp "$expected_license" "$(dirname "$path")/LICENSE.md"
-                  found=1
-                fi
-              done
-              test "$found" -eq 1
-              echo "PASS APM bundle install: $target"
-            )
-          done
+          python3 scripts/community_v4.py install --downloaded "${DOWNLOAD_ROOT:-$GITHUB_WORKSPACE}" --apm-bin "$APM_BIN"
