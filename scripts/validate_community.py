@@ -16,6 +16,7 @@ INFRA = frozenset({
     'README.md', 'SECURITY.md', LICENSE, '.github/CODEOWNERS', POLICY,
     '.github/workflows/community-validation.yml', 'docs/publication-process.md',
     'scripts/validate_community.py', 'scripts/verify_apm_release.py', 'tests/test_validate_community.py',
+    'scripts/community_v4.py', 'tests/test_community_v4.py',
 })
 APM = 'dist/business-skills-community-0.1.0.zip'
 M365 = 'dist/hello-world-m365-copilot-0.1.0.zip'
@@ -150,6 +151,16 @@ def validate_apm(files, errors):
 def validate(entries):
     """Entries map tracked paths to (Git mode, blob bytes). Return safe errors."""
     errors = []
+    try:
+        # Preserve frozen schema-3 checks; dispatch only exact schema 4.
+        if json.loads(entries[POLICY][1], object_pairs_hook=unique_pairs).get("schema") == 4:
+            from community_v4 import validate_snapshot
+            for path in INFRA:
+                if path in entries:
+                    scan_text(entries[path][1], errors)
+            return errors + validate_snapshot(entries, INFRA)
+    except (KeyError, ValueError, TypeError, AttributeError, UnicodeError):
+        return ["Invalid or missing publication allowlist."]
     try:
         mode, raw = entries[POLICY]
         if mode != '100644' or len(raw) > MAX_FILE:
