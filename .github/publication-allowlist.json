@@ -1,31 +1,149 @@
 {
-  "schema": 3,
-  "license_sha256": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
   "archives": {
-    "dist/business-skills-community-0.1.0.zip": {
-      "sha256": "1f45fe19dbf148d93f779e202a54a93a2c8a746ec6d3a14363232339c39f84a2",
+    "dist/business-skills-community-0.2.0.zip": {
       "members": {
-        "apm.lock.yaml": "96893ceaa9cc6f97f773405681f7175b62405e04154877984a54c8a7cd68eafc",
-        "plugin.json": "01a42abe603c7e4fe347e6b326c631d392566b900cafb971d688d615d4de54e1",
+        "apm.lock.yaml": "0fc2525f276d3c9886ce9b3c94737b31166d4b92a24914b41e5b3529ccdc57ff",
+        "plugin.json": "d0c081fa82b70eb26a6508feb4b00363073bc089d89af6bb363362f34d814d9c",
+        "skills/critical-thinking-debate-argumentation/LICENSE.md": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
+        "skills/critical-thinking-debate-argumentation/SKILL.md": "82df7cdd85ed85cc4cfacda475698c8950f8c482d98ab4b170846c4f874c2571",
+        "skills/critical-thinking-debate-argumentation/agents/openai.yaml": "724586cc8acbb30df83b8bb419e0c3e9c9de399770790ac9e05a663c7cd52d39",
+        "skills/critical-thinking-debate-argumentation/references/architecture-argumentation-method.md": "f2d4340f5a01d3257a2a044ac5cd3bb6dd89311b559bc546b21d26169ea14617",
+        "skills/critical-thinking-debate-argumentation/references/argument-bundle-schema.md": "d0589be5dc69028843231b9e44422367b46b5dbfbcb93b0d1e741bcd512881bc",
+        "skills/critical-thinking-debate-argumentation/references/argument-output-patterns.md": "128fe11affdc1e88248392d253fd813dbb152813224755b4be39b704b2057e79",
+        "skills/critical-thinking-debate-argumentation/references/commercial-argumentation.md": "e7674be75c044b2ce9c616fea38b5f7e074786bdc8a5803e297ff6040e6badde",
+        "skills/critical-thinking-debate-argumentation/references/critical-thinking-answer-keys.md": "59ced45f98f25e476d0ecc899405dbe79d8ab65ad44aeae7f224ed5230b7aba2",
+        "skills/critical-thinking-debate-argumentation/references/critical-thinking-exercises.md": "324215a54f35b0d81ef4e80e4eb72cf9d908057115207c6f56cdd9d429dbcdb4",
+        "skills/critical-thinking-debate-argumentation/references/critical-thinking.md": "226effa0789d0a8aa598c975f6cec253ccfc8bf21c687048a4e0320eaa217f9b",
+        "skills/critical-thinking-debate-argumentation/references/debate-and-philosophy.md": "25446e43be514955878db8f2dbeecc6d3316ac3cecc45e1001fc4a1bc3f48fab",
+        "skills/critical-thinking-debate-argumentation/references/decision-under-uncertainty.md": "ce611b415c053a46d48103a1aea664332f9c595430d3c7744c8eb0ebcfbb61dc",
+        "skills/critical-thinking-debate-argumentation/references/exercise-answer-keys.md": "675891143de4bd96b89f18dabc81ad900f461818f0f3845d5172b860c0653f6f",
+        "skills/critical-thinking-debate-argumentation/references/exercise-prompts.md": "8f5cdb9b7ed451f43cc800ccad15a9485f5c2caeab6e8def270787ce8f6e3ff9",
+        "skills/critical-thinking-debate-argumentation/references/fallacies-and-biases.md": "1956c99e20ab3b6d16f2688173aa5ba7e86cd9ce252473adf65a602440497a48",
+        "skills/critical-thinking-debate-argumentation/references/intake-performance.md": "037d83e4e54fde8b5782b0cc6343cc2c17e260db0bdb493f13cc218ed344e769",
+        "skills/critical-thinking-debate-argumentation/references/learning-evidence.md": "346d2ec9d47b18dcc78c05e4d1f3b66d5649b3408c74f5716d7a704786513a49",
+        "skills/critical-thinking-debate-argumentation/references/logic-and-argumentation.md": "db93a455c1ca060fd8ccc8a17a985f612374a7e13516be0c5ee09fdfb7b8cc26",
+        "skills/critical-thinking-debate-argumentation/references/rubric-and-feedback.md": "3c9bc140e44119e331f0ef4f3806ad21085bd77ab270cea8b6fb22a80c63fa6d",
+        "skills/critical-thinking-debate-argumentation/references/runtime-evidence-contract.md": "a062f5f78ad47c85bbd806156f7f0869fb76397e18e5919bf4d16ad7ea9780d7",
+        "skills/critical-thinking-debate-argumentation/references/source-integrity.md": "f0ac2d6163729ea6cc6df0702988927355ebce8242edc8ade3f2112d4ad2f5e1",
+        "skills/critical-thinking-debate-argumentation/references/theory-modules.md": "feaab20dd9490ae8b6c165f0bbb1b483795a5ba5e8ad7b05964b82eac39a3669",
+        "skills/critical-thinking-debate-argumentation/references/training-memory-aids.md": "c9311e97223663eb38173ba118e2f6a0c5d3019be18b526443dc7ba34bcd1af4",
+        "skills/critical-thinking-debate-argumentation/references/training-mode.md": "652e867a16cc447eaa007846b168f5b38d678db8cf49129637f84be7daf5cbf8",
+        "skills/critical-thinking-debate-argumentation/references/training-session-design.md": "08a33c76461e42ab3caddafd95c8817be5b1011c975613b15bf09d308400faf2",
         "skills/hello-world/LICENSE.md": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
         "skills/hello-world/SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4",
         "skills/hello-world/agents/openai.yaml": "5fe41dd8d3d5769c81c324ebbc609c897954624ae4040598b703780ee5a9059a"
-      }
+      },
+      "sha256": "7d0d0655237719b3bf1e13e81e8427faab53210006eafaa1e0fca39c5bb7088c"
     },
-    "dist/hello-world-m365-copilot-0.1.0.zip": {
-      "sha256": "2869db9f2add416bcd274b32d73a6c2e4520a3d43de26aaff7892482e7c6b9d4",
+    "dist/critical-thinking-debate-argumentation-m365-copilot-0.2.0.zip": {
+      "members": {
+        "LICENSE.md": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
+        "SKILL.md": "82df7cdd85ed85cc4cfacda475698c8950f8c482d98ab4b170846c4f874c2571",
+        "references/architecture-argumentation-method.md": "f2d4340f5a01d3257a2a044ac5cd3bb6dd89311b559bc546b21d26169ea14617",
+        "references/argument-bundle-schema.md": "d0589be5dc69028843231b9e44422367b46b5dbfbcb93b0d1e741bcd512881bc",
+        "references/argument-output-patterns.md": "128fe11affdc1e88248392d253fd813dbb152813224755b4be39b704b2057e79",
+        "references/commercial-argumentation.md": "e7674be75c044b2ce9c616fea38b5f7e074786bdc8a5803e297ff6040e6badde",
+        "references/critical-thinking-answer-keys.md": "59ced45f98f25e476d0ecc899405dbe79d8ab65ad44aeae7f224ed5230b7aba2",
+        "references/critical-thinking-exercises.md": "324215a54f35b0d81ef4e80e4eb72cf9d908057115207c6f56cdd9d429dbcdb4",
+        "references/critical-thinking.md": "226effa0789d0a8aa598c975f6cec253ccfc8bf21c687048a4e0320eaa217f9b",
+        "references/debate-and-philosophy.md": "25446e43be514955878db8f2dbeecc6d3316ac3cecc45e1001fc4a1bc3f48fab",
+        "references/decision-under-uncertainty.md": "ce611b415c053a46d48103a1aea664332f9c595430d3c7744c8eb0ebcfbb61dc",
+        "references/exercise-answer-keys.md": "675891143de4bd96b89f18dabc81ad900f461818f0f3845d5172b860c0653f6f",
+        "references/exercise-prompts.md": "8f5cdb9b7ed451f43cc800ccad15a9485f5c2caeab6e8def270787ce8f6e3ff9",
+        "references/fallacies-and-biases.md": "1956c99e20ab3b6d16f2688173aa5ba7e86cd9ce252473adf65a602440497a48",
+        "references/intake-performance.md": "037d83e4e54fde8b5782b0cc6343cc2c17e260db0bdb493f13cc218ed344e769",
+        "references/learning-evidence.md": "346d2ec9d47b18dcc78c05e4d1f3b66d5649b3408c74f5716d7a704786513a49",
+        "references/logic-and-argumentation.md": "db93a455c1ca060fd8ccc8a17a985f612374a7e13516be0c5ee09fdfb7b8cc26",
+        "references/rubric-and-feedback.md": "3c9bc140e44119e331f0ef4f3806ad21085bd77ab270cea8b6fb22a80c63fa6d",
+        "references/runtime-evidence-contract.md": "a062f5f78ad47c85bbd806156f7f0869fb76397e18e5919bf4d16ad7ea9780d7",
+        "references/source-integrity.md": "f0ac2d6163729ea6cc6df0702988927355ebce8242edc8ade3f2112d4ad2f5e1",
+        "references/theory-modules.md": "feaab20dd9490ae8b6c165f0bbb1b483795a5ba5e8ad7b05964b82eac39a3669",
+        "references/training-memory-aids.md": "c9311e97223663eb38173ba118e2f6a0c5d3019be18b526443dc7ba34bcd1af4",
+        "references/training-mode.md": "652e867a16cc447eaa007846b168f5b38d678db8cf49129637f84be7daf5cbf8",
+        "references/training-session-design.md": "08a33c76461e42ab3caddafd95c8817be5b1011c975613b15bf09d308400faf2"
+      },
+      "sha256": "f95718c65207d6d2611c9f11040898b02c288bca5dbcbf834e0dd70d22d28d51"
+    },
+    "dist/hello-world-m365-copilot-0.2.0.zip": {
       "members": {
         "LICENSE.md": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
         "SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4"
-      }
+      },
+      "sha256": "2869db9f2add416bcd274b32d73a6c2e4520a3d43de26aaff7892482e7c6b9d4"
     },
     "dist/skill.zip": {
-      "sha256": "ea5d564b60aee70e749663167a8cbe904f7083b438e2d00533544c9c45f3e59c",
       "members": {
+        "critical-thinking-debate-argumentation/LICENSE.md": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
+        "critical-thinking-debate-argumentation/SKILL.md": "82df7cdd85ed85cc4cfacda475698c8950f8c482d98ab4b170846c4f874c2571",
+        "critical-thinking-debate-argumentation/agents/openai.yaml": "724586cc8acbb30df83b8bb419e0c3e9c9de399770790ac9e05a663c7cd52d39",
+        "critical-thinking-debate-argumentation/references/architecture-argumentation-method.md": "f2d4340f5a01d3257a2a044ac5cd3bb6dd89311b559bc546b21d26169ea14617",
+        "critical-thinking-debate-argumentation/references/argument-bundle-schema.md": "d0589be5dc69028843231b9e44422367b46b5dbfbcb93b0d1e741bcd512881bc",
+        "critical-thinking-debate-argumentation/references/argument-output-patterns.md": "128fe11affdc1e88248392d253fd813dbb152813224755b4be39b704b2057e79",
+        "critical-thinking-debate-argumentation/references/commercial-argumentation.md": "e7674be75c044b2ce9c616fea38b5f7e074786bdc8a5803e297ff6040e6badde",
+        "critical-thinking-debate-argumentation/references/critical-thinking-answer-keys.md": "59ced45f98f25e476d0ecc899405dbe79d8ab65ad44aeae7f224ed5230b7aba2",
+        "critical-thinking-debate-argumentation/references/critical-thinking-exercises.md": "324215a54f35b0d81ef4e80e4eb72cf9d908057115207c6f56cdd9d429dbcdb4",
+        "critical-thinking-debate-argumentation/references/critical-thinking.md": "226effa0789d0a8aa598c975f6cec253ccfc8bf21c687048a4e0320eaa217f9b",
+        "critical-thinking-debate-argumentation/references/debate-and-philosophy.md": "25446e43be514955878db8f2dbeecc6d3316ac3cecc45e1001fc4a1bc3f48fab",
+        "critical-thinking-debate-argumentation/references/decision-under-uncertainty.md": "ce611b415c053a46d48103a1aea664332f9c595430d3c7744c8eb0ebcfbb61dc",
+        "critical-thinking-debate-argumentation/references/exercise-answer-keys.md": "675891143de4bd96b89f18dabc81ad900f461818f0f3845d5172b860c0653f6f",
+        "critical-thinking-debate-argumentation/references/exercise-prompts.md": "8f5cdb9b7ed451f43cc800ccad15a9485f5c2caeab6e8def270787ce8f6e3ff9",
+        "critical-thinking-debate-argumentation/references/fallacies-and-biases.md": "1956c99e20ab3b6d16f2688173aa5ba7e86cd9ce252473adf65a602440497a48",
+        "critical-thinking-debate-argumentation/references/intake-performance.md": "037d83e4e54fde8b5782b0cc6343cc2c17e260db0bdb493f13cc218ed344e769",
+        "critical-thinking-debate-argumentation/references/learning-evidence.md": "346d2ec9d47b18dcc78c05e4d1f3b66d5649b3408c74f5716d7a704786513a49",
+        "critical-thinking-debate-argumentation/references/logic-and-argumentation.md": "db93a455c1ca060fd8ccc8a17a985f612374a7e13516be0c5ee09fdfb7b8cc26",
+        "critical-thinking-debate-argumentation/references/rubric-and-feedback.md": "3c9bc140e44119e331f0ef4f3806ad21085bd77ab270cea8b6fb22a80c63fa6d",
+        "critical-thinking-debate-argumentation/references/runtime-evidence-contract.md": "a062f5f78ad47c85bbd806156f7f0869fb76397e18e5919bf4d16ad7ea9780d7",
+        "critical-thinking-debate-argumentation/references/source-integrity.md": "f0ac2d6163729ea6cc6df0702988927355ebce8242edc8ade3f2112d4ad2f5e1",
+        "critical-thinking-debate-argumentation/references/theory-modules.md": "feaab20dd9490ae8b6c165f0bbb1b483795a5ba5e8ad7b05964b82eac39a3669",
+        "critical-thinking-debate-argumentation/references/training-memory-aids.md": "c9311e97223663eb38173ba118e2f6a0c5d3019be18b526443dc7ba34bcd1af4",
+        "critical-thinking-debate-argumentation/references/training-mode.md": "652e867a16cc447eaa007846b168f5b38d678db8cf49129637f84be7daf5cbf8",
+        "critical-thinking-debate-argumentation/references/training-session-design.md": "08a33c76461e42ab3caddafd95c8817be5b1011c975613b15bf09d308400faf2",
         "hello-world/LICENSE.md": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
         "hello-world/SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4",
         "hello-world/agents/openai.yaml": "5fe41dd8d3d5769c81c324ebbc609c897954624ae4040598b703780ee5a9059a"
-      }
+      },
+      "sha256": "8441cfaa946464996e5fa8d1d6daf76235f0d522950b1a5070fa6f318ea4d0e8"
     }
-  }
+  },
+  "license_sha256": "ea310ff98930b7945e5936b4d1cb210d8266139023e25371e4c88b185ec6180a",
+  "schema": 4,
+  "skills": {
+    "critical-thinking-debate-argumentation": {
+      "files": {
+        "SKILL.md": "82df7cdd85ed85cc4cfacda475698c8950f8c482d98ab4b170846c4f874c2571",
+        "agents/openai.yaml": "724586cc8acbb30df83b8bb419e0c3e9c9de399770790ac9e05a663c7cd52d39",
+        "references/architecture-argumentation-method.md": "f2d4340f5a01d3257a2a044ac5cd3bb6dd89311b559bc546b21d26169ea14617",
+        "references/argument-bundle-schema.md": "d0589be5dc69028843231b9e44422367b46b5dbfbcb93b0d1e741bcd512881bc",
+        "references/argument-output-patterns.md": "128fe11affdc1e88248392d253fd813dbb152813224755b4be39b704b2057e79",
+        "references/commercial-argumentation.md": "e7674be75c044b2ce9c616fea38b5f7e074786bdc8a5803e297ff6040e6badde",
+        "references/critical-thinking-answer-keys.md": "59ced45f98f25e476d0ecc899405dbe79d8ab65ad44aeae7f224ed5230b7aba2",
+        "references/critical-thinking-exercises.md": "324215a54f35b0d81ef4e80e4eb72cf9d908057115207c6f56cdd9d429dbcdb4",
+        "references/critical-thinking.md": "226effa0789d0a8aa598c975f6cec253ccfc8bf21c687048a4e0320eaa217f9b",
+        "references/debate-and-philosophy.md": "25446e43be514955878db8f2dbeecc6d3316ac3cecc45e1001fc4a1bc3f48fab",
+        "references/decision-under-uncertainty.md": "ce611b415c053a46d48103a1aea664332f9c595430d3c7744c8eb0ebcfbb61dc",
+        "references/exercise-answer-keys.md": "675891143de4bd96b89f18dabc81ad900f461818f0f3845d5172b860c0653f6f",
+        "references/exercise-prompts.md": "8f5cdb9b7ed451f43cc800ccad15a9485f5c2caeab6e8def270787ce8f6e3ff9",
+        "references/fallacies-and-biases.md": "1956c99e20ab3b6d16f2688173aa5ba7e86cd9ce252473adf65a602440497a48",
+        "references/intake-performance.md": "037d83e4e54fde8b5782b0cc6343cc2c17e260db0bdb493f13cc218ed344e769",
+        "references/learning-evidence.md": "346d2ec9d47b18dcc78c05e4d1f3b66d5649b3408c74f5716d7a704786513a49",
+        "references/logic-and-argumentation.md": "db93a455c1ca060fd8ccc8a17a985f612374a7e13516be0c5ee09fdfb7b8cc26",
+        "references/rubric-and-feedback.md": "3c9bc140e44119e331f0ef4f3806ad21085bd77ab270cea8b6fb22a80c63fa6d",
+        "references/runtime-evidence-contract.md": "a062f5f78ad47c85bbd806156f7f0869fb76397e18e5919bf4d16ad7ea9780d7",
+        "references/source-integrity.md": "f0ac2d6163729ea6cc6df0702988927355ebce8242edc8ade3f2112d4ad2f5e1",
+        "references/theory-modules.md": "feaab20dd9490ae8b6c165f0bbb1b483795a5ba5e8ad7b05964b82eac39a3669",
+        "references/training-memory-aids.md": "c9311e97223663eb38173ba118e2f6a0c5d3019be18b526443dc7ba34bcd1af4",
+        "references/training-mode.md": "652e867a16cc447eaa007846b168f5b38d678db8cf49129637f84be7daf5cbf8",
+        "references/training-session-design.md": "08a33c76461e42ab3caddafd95c8817be5b1011c975613b15bf09d308400faf2"
+      },
+      "version": "0.2.0"
+    },
+    "hello-world": {
+      "files": {
+        "SKILL.md": "85baa54ef0ed08f732463e917909ca84256bb8dd08966f89f569d27f217f38c4",
+        "agents/openai.yaml": "5fe41dd8d3d5769c81c324ebbc609c897954624ae4040598b703780ee5a9059a"
+      },
+      "version": "0.1.0"
+    }
+  },
+  "version": "0.2.0"
 }
