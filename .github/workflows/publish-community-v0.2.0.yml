@@ -1,110 +1,43 @@
-name: Stage verified assets for Community v0.2.0
-
+name: Verify Community v0.2.0 release downloads
 on:
   push:
     branches: [ops/publish-community-v0.2.0]
     paths: ['.github/workflows/publish-community-v0.2.0.yml']
-
-permissions: {}
-
-concurrency:
-  group: publish-community-v0.2.0
-  cancel-in-progress: false
-
+permissions:
+  contents: read
 jobs:
-  publish:
-    name: Upload only to draft 496291723
-    if: github.repository == 'robbrechtvanamerongen/business-skills-community' && github.ref == 'refs/heads/ops/publish-community-v0.2.0' && github.event_name == 'push'
+  verify:
+    name: Anonymous immutable-release distribution and installations
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      checks: read
+      contents: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: e21e4bb3e261718ba41fd0d65e9387e80bf4785c
           persist-credentials: false
-      - name: Validate target and upload missing assets to the empty draft
+      - name: Verify all anonymous immutable-release assets
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TARGET: e21e4bb3e261718ba41fd0d65e9387e80bf4785c
-          REPO: robbrechtvanamerongen/business-skills-community
-          DESCRIPTOR_B64: 'eyJhc3NldHMiOiB7IkxJQ0VOU0UubWQiOiB7ImRpZ2VzdCI6ICJzaGEyNTY6ZWEzMTBmZjk4OTMwYjc5NDVlNTkzNmI0ZDFjYjIxMGQ4MjY2MTM5MDIzZTI1MzcxZTRjODhiMTg1ZWM2MTgwYSIsICJwYXRoIjogIkxJQ0VOU0UubWQiLCAic2l6ZSI6IDQ3NzV9LCAiU0hBMjU2U1VNUyI6IHsiZGlnZXN0IjogInNoYTI1Njo1M2RmMDhkZDQzMTAyNGY2OWI5ZWU2YjhkZDhjYTMyMWIzZGJjMzJkYjg2OTI1YjJjZWNjMmEzMGZmZWU4NDA1IiwgInBhdGgiOiAiZGlzdC9TSEEyNTZTVU1TIiwgInNpemUiOiA0MDd9LCAiYnVzaW5lc3Mtc2tpbGxzLWNvbW11bml0eS0wLjIuMC56aXAiOiB7ImRpZ2VzdCI6ICJzaGEyNTY6N2QwZDA2NTUyMzc3MTliM2JmMWUxM2U4MWU4NDI3ZmFhYjUzMjEwMDA2ZWFmYWExZTBmY2EzOWM1YmI3MDg4YyIsICJwYXRoIjogImRpc3QvYnVzaW5lc3Mtc2tpbGxzLWNvbW11bml0eS0wLjIuMC56aXAiLCAic2l6ZSI6IDE0ODYyOX0sICJjcml0aWNhbC10aGlua2luZy1kZWJhdGUtYXJndW1lbnRhdGlvbi1tMzY1LWNvcGlsb3QtMC4yLjAuemlwIjogeyJkaWdlc3QiOiAic2hhMjU2OmY5NTcxOGM2NTIwN2Q2ZDI2MTFjOWYxMTA0MDg5OGIwMmMyODhiY2E1ZGJjYmY4MzRlMGRkNzBkMjJkMjhkNTEiLCAicGF0aCI6ICJkaXN0L2NyaXRpY2FsLXRoaW5raW5nLWRlYmF0ZS1hcmd1bWVudGF0aW9uLW0zNjUtY29waWxvdC0wLjIuMC56aXAiLCAic2l6ZSI6IDEzNTYwN30sICJoZWxsby13b3JsZC1tMzY1LWNvcGlsb3QtMC4yLjAuemlwIjogeyJkaWdlc3QiOiAic2hhMjU2OjI4NjlkYjlmMmFkZDQxNmJjZDI3NGIzMmQ3M2E2YzJlNDUyMGEzZDQzZGUyNmFhZmY3ODkyNDgyZTdjNmI5ZDQiLCAicGF0aCI6ICJkaXN0L2hlbGxvLXdvcmxkLW0zNjUtY29waWxvdC0wLjIuMC56aXAiLCAic2l6ZSI6IDU1NTJ9LCAic2tpbGwuemlwIjogeyJkaWdlc3QiOiAic2hhMjU2Ojg0NDFjZmFhOTQ2NDY0OTk2ZTVmYThkMWQ2ZGFmNzYyMzVmMGQ1MjI5NTBiMWE1MDcwZmE2ZjMxOGVhNGQwZTgiLCAicGF0aCI6ICJkaXN0L3NraWxsLnppcCIsICJzaXplIjogMTQzNjM1fX0sICJjb21taXQiOiAiZTIxZTRiYjNlMjYxNzE4YmE0MWZkMGQ2NWU5Mzg3ZTgwYmY0Nzg1YyIsICJsaWNlbnNlX3NoYTI1NiI6ICJlYTMxMGZmOTg5MzBiNzk0NWU1OTM2YjRkMWNiMjEwZDgyNjYxMzkwMjNlMjUzNzFlNGM4OGIxODVlYzYxODBhIiwgIm5vdGVzX3NoYTI1NiI6ICI2ZDM3Yzc2NDY1ODJmMzc2OTI3MzVmODJiYWFhZDFmODY3ODc2OTUyNDI0N2Y0MmI3M2JlZjk3ODU5ZjI4MDllIiwgInJlcG8iOiAicm9iYnJlY2h0dmFuYW1lcm9uZ2VuL2J1c2luZXNzLXNraWxscy1jb21tdW5pdHkiLCAic2NoZW1hIjogMSwgInRhZyI6ICJ2MC4yLjAiLCAidHJlZSI6ICI0MjE3NzdjNTExZWQzYTMyODgyZjA4YmI3ZTc4NGM4NDE2ZjYyMGM1In0='
-          NOTES_B64: 'IyMgQ3JpdGljYWwgVGhpbmtpbmcsIERlYmF0ZSAmIEFyZ3VtZW50YXRpb24KClRoaXMgcmVsZWFzZSBhZGRzICoqQ3JpdGljYWwgVGhpbmtpbmcsIERlYmF0ZSAmIEFyZ3VtZW50YXRpb24gMC4yLjAqKiB0byB0aGUgQ29tbXVuaXR5IGNvbGxlY3Rpb24gYW5kIHJldGFpbnMgKipIZWxsbyBXb3JsZCAwLjEuMCoqLiBVc2UgdGhlIG5ldyBza2lsbCB0byBleGFtaW5lIGFzc3VtcHRpb25zLCBjb21wYXJlIGV4cGxhbmF0aW9ucywgZGViYXRlIGEgcHJvcG9zYWwgb3IgcHJhY3Rpc2UgcmVhc29uaW5nLgoKVHJ5IGFza2luZyAq4oCcT3VyIHBpbG90IGN1dCB0aGUgdGltZSB0byBwcmVwYXJlIGEgcXVvdGUgZnJvbSB0ZW4gZGF5cyB0byBzZXZlbi4gT25seSBzdGFuZGFyZCBxdW90ZXMgd2VyZSBpbmNsdWRlZCBpbiB0aGUgcGlsb3QuIFdoYXQgc2hvdWxkIHdlIGNoZWNrIGJlZm9yZSBleHBhbmRpbmcgaXQ/4oCdKgoKIyMjIENob29zZSBhIGRvd25sb2FkCgotICoqQVBNIDAuMzUuMSoqIOKAlCBgYnVzaW5lc3Mtc2tpbGxzLWNvbW11bml0eS0wLjIuMC56aXBgIGNvbnRhaW5zIGJvdGggc2tpbGxzLiBTZWUgdGhlIFtpbnN0YWxsYXRpb24gaW5zdHJ1Y3Rpb25zXShodHRwczovL2dpdGh1Yi5jb20vcm9iYnJlY2h0dmFuYW1lcm9uZ2VuL2J1c2luZXNzLXNraWxscy1jb21tdW5pdHkvYmxvYi9lMjFlNGJiM2UyNjE3MThiYTQxZmQwZDY1ZTkzODdlODBiZjQ3ODVjL1JFQURNRS5tZCNpbnN0YWxsLWFuLWFwbS1idW5kbGUpIGZvciBDbGF1ZGUgQ29kZSwgR2l0SHViIENvcGlsb3QgYW5kIE9wZW5BSSBDb2RleC4KLSAqKk5hdGl2ZSBtdWx0aS1za2lsbCBsYXlvdXQqKiDigJQgYHNraWxsLnppcGAgY29udGFpbnMgYm90aCBza2lsbHMuIENoZWNrIHRoYXQgeW91ciBjbGllbnQgYWNjZXB0cyB0aGlzIGxheW91dC4KLSAqKk1pY3Jvc29mdCAzNjUgQ29waWxvdCBsYXlvdXQqKiDigJQgdXNlIHRoZSBpbmRpdmlkdWFsIFpJUCBmb3IgQ3JpdGljYWwgVGhpbmtpbmcgb3IgSGVsbG8gV29ybGQgaWYgeW91ciBjbGllbnQgc3VwcG9ydHMgaW1wb3J0LgoKVXNlIHRoZSBhdHRhY2hlZCBwYWNrYWdlcyBiZWxvdy4gVGhlIGF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIHNvdXJjZSBhcmNoaXZlcyBjb250YWluIHRoZSByZXBvc2l0b3J5IHNuYXBzaG90LiBWZXJpZnkgdGhlIFNIQS0yNTYgZGlnZXN0IG9mIHlvdXIgY2hvc2VuIGZpbGUgYWdhaW5zdCBgU0hBMjU2U1VNU2AuCgojIyMgTGljZW5zZSBhbmQgc2NvcGUKClRoaXMgbm90aWNlIGZvcm1hbGx5IGF1dGhvcml6ZXMgKipCdXNpbmVzcyBTa2lsbHMgQ29tbXVuaXR5IHYwLjIuMCoqIGFuZCBzdXBlcnNlZGVzIHRoZSBjYW5kaWRhdGUgZGVzaWduYXRpb24gaW4gdGhlIFJFQURNRSBmb3IgdGhlIGV4YWN0IGZpbGVzIGxpc3RlZCBiZWxvdy4gRnJlZSBDb21tdW5pdHkgTGljZW5zZSAxLjAsIGNvcHlyaWdodCAoYykgMjAyNiBSb2JicmVjaHQgdmFuIEFtZXJvbmdlbi4gVGhlIGxpY2Vuc2VkIG1hdGVyaWFscyBhcmUgdGhlIG9yaWdpbmFsIENvbW11bml0eSBza2lsbCBpbnN0cnVjdGlvbnMsIGFjY29tcGFueWluZyBwdWJsaWMgb3BlcmF0aW9uYWwgTWFya2Rvd24gcmVmZXJlbmNlcyBpbmNsdWRpbmcgdGhlIGVtYmVkZGVkIGludGVyY2hhbmdlIHNjaGVtYSwgbWluaW1hbCBpbnRlcmZhY2UgbWV0YWRhdGEsIHBhY2thZ2UgbWFuaWZlc3RzIGFuZCBsb2NrZmlsZSB3aXRoaW4gdGhlIGZvdXIgWklQcywgYW5kIHRoZSBpbnN0YWxsYXRpb24gaW5zdHJ1Y3Rpb25zIGluIFJFQURNRS5tZCBhdCBjb21taXQgYGUyMWU0YmIzZTI2MTcxOGJhNDFmZDBkNjVlOTM4N2U4MGJmNDc4NWNgLiBUaGUgW2xpY2Vuc2VdKGh0dHBzOi8vZ2l0aHViLmNvbS9yb2JicmVjaHR2YW5hbWVyb25nZW4vYnVzaW5lc3Mtc2tpbGxzLWNvbW11bml0eS9ibG9iL2UyMWU0YmIzZTI2MTcxOGJhNDFmZDBkNjVlOTM4N2U4MGJmNDc4NWMvTElDRU5TRS5tZCkgYWNjb21wYW5pZXMgZXZlcnkgWklQLiBQZXJzb25hbCBhbmQgaW50ZXJuYWwgYnVzaW5lc3MgdXNlIGFyZSBmcmVlIHVuZGVyIGl0cyB0ZXJtcy4gUmVkaXN0cmlidXRpb24sIHJlc2FsZSBvciBob3N0ZWQgYWNjZXNzIGFzIGEgcHJvZHVjdCByZXF1aXJlcyBzZXBhcmF0ZSBwZXJtaXNzaW9uIGV4Y2VwdCBhcyBhbGxvd2VkIGJ5IHRoZSBsaWNlbnNlLiBQcml2YXRlIGRldmVsb3BtZW50IG1hdGVyaWFsLCBwcmVtaXVtIHByb2R1Y3RzLCB2YWxpZGF0aW9uIGFuZCBDSSBpbmZyYXN0cnVjdHVyZSwgYW5kIHRoaXJkLXBhcnR5IG1hdGVyaWFsIGFyZSBvdXRzaWRlIHRoZSBncmFudC4gQ29udGFjdCBbUm9iYnJlY2h0IHZhbiBBbWVyb25nZW5dKGh0dHBzOi8vYW1lcm9uZ2VuLm1lLykgZm9yIHNlcGFyYXRlIHBlcm1pc3Npb25zLgoKIyMjIFZlcmlmaWVkIGFzc2V0cwoKfCBGaWxlIHwgU0hBLTI1NiB8CnwgLS0tIHwgLS0tIHwKfCBMSUNFTlNFLm1kIHwgYGVhMzEwZmY5ODkzMGI3OTQ1ZTU5MzZiNGQxY2IyMTBkODI2NjEzOTAyM2UyNTM3MWU0Yzg4YjE4NWVjNjE4MGFgIHwKfCBTSEEyNTZTVU1TIHwgYDUzZGYwOGRkNDMxMDI0ZjY5YjllZTZiOGRkOGNhMzIxYjNkYmMzMmRiODY5MjViMmNlY2MyYTMwZmZlZTg0MDVgIHwKfCBidXNpbmVzcy1za2lsbHMtY29tbXVuaXR5LTAuMi4wLnppcCB8IGA3ZDBkMDY1NTIzNzcxOWIzYmYxZTEzZTgxZTg0MjdmYWFiNTMyMTAwMDZlYWZhYTFlMGZjYTM5YzViYjcwODhjYCB8CnwgY3JpdGljYWwtdGhpbmtpbmctZGViYXRlLWFyZ3VtZW50YXRpb24tbTM2NS1jb3BpbG90LTAuMi4wLnppcCB8IGBmOTU3MThjNjUyMDdkNmQyNjExYzlmMTEwNDA4OThiMDJjMjg4YmNhNWRiY2JmODM0ZTBkZDcwZDIyZDI4ZDUxYCB8CnwgaGVsbG8td29ybGQtbTM2NS1jb3BpbG90LTAuMi4wLnppcCB8IGAyODY5ZGI5ZjJhZGQ0MTZiY2QyNzRiMzJkNzNhNmMyZTQ1MjBhM2Q0M2RlMjZhYWZmNzg5MjQ4MmU3YzZiOWQ0YCB8Cnwgc2tpbGwuemlwIHwgYDg0NDFjZmFhOTQ2NDY0OTk2ZTVmYThkMWQ2ZGFmNzYyMzVmMGQ1MjI5NTBiMWE1MDcwZmE2ZjMxOGVhNGQwZThgIHwKCltDaGVja3Mgb24gdGhlIHJlbGVhc2UgY29tbWl0XShodHRwczovL2dpdGh1Yi5jb20vcm9iYnJlY2h0dmFuYW1lcm9uZ2VuL2J1c2luZXNzLXNraWxscy1jb21tdW5pdHkvYWN0aW9ucy9ydW5zLzUxNjE1MTk3ODk1KSBwYXNzZWQsIGluY2x1ZGluZyAxNyByZWdyZXNzaW9uIHRlc3RzLCBhbm9ueW1vdXMgZG93bmxvYWRzIGZyb20gdGhhdCBjb21taXQsIGFuZCBpc29sYXRlZCBBUE0gQ0xJIGluc3RhbGxhdGlvbiBvZiBib3RoIHNraWxscyBmb3IgYWxsIHRocmVlIHRhcmdldHMuIE5hdGl2ZSBsYXlvdXRzIHdlcmUgY2hlY2tlZCBzdHJ1Y3R1cmFsbHkuIEluZGVwZW5kZW50IG5hdGl2ZSBpbXBvcnQgYW5kIGxpdmUgbW9kZWwgYmVoYXZpb3IgdGVzdGluZyByZW1haW4gb3Blbi4gVGhpcyBpcyBhbiBhZHZpc29yeSB0b29sLiBSZXZpZXcgZXZpZGVuY2UgYW5kIG1ha2UgeW91ciBvd24gZGVjaXNpb25zLgoKW1JlcG9ydCBzZWN1cml0eSBjb25jZXJuc10oaHR0cHM6Ly9naXRodWIuY29tL3JvYmJyZWNodHZhbmFtZXJvbmdlbi9idXNpbmVzcy1za2lsbHMtY29tbXVuaXR5L2Jsb2IvZTIxZTRiYjNlMjYxNzE4YmE0MWZkMGQ2NWU5Mzg3ZTgwYmY0Nzg1Yy9TRUNVUklUWS5tZCku'
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$TARGET"
-          test "$(git rev-parse HEAD^{tree})" = "421777c511ed3a32882f08bb7e784c8416f620c5"
-          test "$(gh api "repos/$REPO/branches/main" --jq .commit.sha)" = "$TARGET"
-          gh api "repos/$REPO/commits/$TARGET/check-runs?filter=latest" > "$RUNNER_TEMP/required-checks.json"
-          jq -e --arg sha "$TARGET" '
-            .check_runs as $checks |
-            ["Publication validator","APM installation"] |
-            all(. as $name | [$checks[] | select(.name==$name and .head_sha==$sha and .app.id==15368)] | length==1 and .[0].status=="completed" and .[0].conclusion=="success")
-          ' "$RUNNER_TEMP/required-checks.json"
-          release_tag=v0.2.0
-          tag_refs="$(gh api "repos/$REPO/git/matching-refs/tags/$release_tag" --jq '.[] | select(.ref=="refs/tags/v0.2.0") | .ref')"
-          test -z "$tag_refs"
-          existing="$(gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[] | select(.tag_name=="v0.2.0") | .id')"
-          test "$existing" = 496291723
+          download="$(mktemp -d)/download"
+          python3 scripts/community_v4.py download --commit e21e4bb3e261718ba41fd0d65e9387e80bf4785c --release-version 0.2.0 --destination "$download"
+          echo "DOWNLOAD_ROOT=$download" >> "$GITHUB_ENV"
+      - name: Download and verify the previously approved pinned APM binary
+        shell: bash
+        run: |
+          set -euo pipefail
           tmp="$(mktemp -d)"
-          export STAGING="$tmp"
-          trap 'rm -rf "$tmp"' EXIT
-          # Never execute candidate code in the job with the write token.
-          python3 - <<'PY'
-          import base64, hashlib, json, os, re
-          from pathlib import Path
-          tmp=Path(os.environ["STAGING"])
-          desc=json.loads(base64.b64decode(os.environ["DESCRIPTOR_B64"]))
-          notes=base64.b64decode(os.environ["NOTES_B64"])
-          def sha(b): return hashlib.sha256(b).hexdigest()
-          assert desc["commit"]==os.environ["TARGET"] and desc["tree"]=="421777c511ed3a32882f08bb7e784c8416f620c5"
-          assert desc["tag"]=="v0.2.0" and desc["repo"]==os.environ["REPO"]
-          assert sha(notes)==desc["notes_sha256"]
-          (tmp/"notes.md").write_bytes(notes)
-          manifest={}
-          for name, spec in desc["assets"].items():
-              assert re.fullmatch(r"[a-zA-Z0-9._-]+",name) and name not in (".","..")
-              assert spec["path"] in ("LICENSE.md","dist/"+name) and Path(spec["path"]).name==name
-              raw=Path(spec["path"]).read_bytes()
-              assert len(raw)==spec["size"] and "sha256:"+sha(raw)==spec["digest"]
-              (tmp/name).write_bytes(raw)
-              manifest[name]={"size":spec["size"],"digest":spec["digest"]}
-          (tmp/"manifest.json").write_text(json.dumps(manifest))
-          PY
-          (cd "$tmp" && sha256sum --check --strict SHA256SUMS)
-          mapfile -t filenames < <(jq -r 'keys[]' "$tmp/manifest.json")
-          test "${#filenames[@]}" -eq 6
-          files=()
-          for name in "${filenames[@]}"; do files+=("$tmp/$name"); done
-          verify_metadata() {
-            local mode="$1" data="$2"
-            jq -e --arg target "$TARGET" --arg mode "$mode" --slurpfile manifest "$tmp/manifest.json" --rawfile notes "$tmp/notes.md" '
-              .tag_name=="v0.2.0" and
-              .target_commitish==$target and
-              .name=="Business Skills Community v0.2.0" and
-              ((.body | sub("\n$"; "")) == ($notes | sub("\n$"; ""))) and
-              (.prerelease==false) and
-              ((if $mode=="draft" then .draft==true else .draft==false and .immutable==true end)) and
-              (.assets | length==($manifest[0]|length)) and
-              ([.assets[] | {key:.name,value:{digest:.digest,size:.size}}] | from_entries == $manifest[0]) and
-              ([.assets[].state] | all(.=="uploaded"))
-            ' "$data" > /dev/null
-          }
-
-          id=496291723
-          gh api "repos/$REPO/releases/$id" > "$tmp/before.json"
-          jq -e --arg target "$TARGET" --rawfile notes "$tmp/notes.md" '
-            .id==496291723 and .tag_name=="v0.2.0" and .name=="Business Skills Community v0.2.0" and
-            .target_commitish==$target and .body==$notes and .draft and (.prerelease==false) and (.assets|length==0)
-          ' "$tmp/before.json"
-          for file in "${files[@]}"; do
-            name="$(basename "$file")"
-            gh api "repos/$REPO/releases/$id" --jq .draft | grep -Fx true
-            curl -q --fail --silent --show-error --proto '=https' --max-time 60 -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@$file" "https://uploads.github.com/repos/$REPO/releases/$id/assets?name=$name" | jq -e '[.name,.size,.digest,.state]'
-          done
-          gh api "repos/$REPO/releases/$id" > "$tmp/after.json"
-          verify_metadata draft "$tmp/after.json"
-          echo "PASS checked six assets, release remains a draft"
+          cd "$tmp"
+          archive=apm-linux-x86_64.tar.gz
+          url=https://github.com/microsoft/apm/releases/download/v0.35.1
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 -o "$archive" "$url/$archive"
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 -o "$archive.sha256" "$url/$archive.sha256"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_apm_release.py" "$archive" "$archive.sha256"
+          tar -xzf "$archive"
+          apm_bin="$tmp/apm-linux-x86_64/apm"
+          "$apm_bin" --version
+          echo "APM_BIN=$apm_bin" >> "$GITHUB_ENV"
+      - name: Install verified release bundle into isolated consumers
+        run: python3 scripts/community_v4.py install --downloaded "$DOWNLOAD_ROOT" --apm-bin "$APM_BIN"
